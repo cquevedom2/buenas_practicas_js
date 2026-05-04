@@ -1,0 +1,307 @@
+/* ============================================================
+   styles.css — Formulario de Registro
+   Organización:
+   1. Variables y Reset
+   2. Layout de página
+   3. Decoración de fondo
+   4. Tarjeta / Card
+   5. Formulario y grupos
+   6. Inputs
+   7. Mensajes de error
+   8. Botón enviar
+   9. Estados: válido / inválido
+   10. Animaciones
+   ============================================================ */
+
+/* ── 1. Variables y Reset ──────────────────────────────────── */
+:root {
+  --color-bg:        #f5f0eb;
+  --color-surface:   #fdfaf7;
+  --color-border:    #e0d9d0;
+  --color-border-focus: #b8860b;
+  --color-text:      #1a1a18;
+  --color-muted:     #7a756e;
+  --color-accent:    #b8860b;     /* dorado oscuro */
+  --color-accent-2:  #c9a227;
+  --color-error:     #c0392b;
+  --color-success:   #27796b;
+  --color-error-bg:  #fdf0ef;
+  --color-success-bg:#f0faf8;
+
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --radius-sm:   6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+
+  --shadow-card: 0 4px 32px rgba(0,0,0,.10), 0 1px 4px rgba(0,0,0,.06);
+  --shadow-input-focus: 0 0 0 3px rgba(184,134,11,.20);
+
+  --transition: 0.22s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── 2. Layout de página ───────────────────────────────────── */
+.page {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  overflow: hidden;
+}
+
+/* ── 3. Decoración de fondo ────────────────────────────────── */
+.bg-circle {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-circle--top {
+  width: 520px;
+  height: 520px;
+  top: -180px;
+  right: -140px;
+  background: radial-gradient(circle, rgba(184,134,11,.15) 0%, transparent 70%);
+}
+
+.bg-circle--bottom {
+  width: 400px;
+  height: 400px;
+  bottom: -120px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(39,121,107,.12) 0%, transparent 70%);
+}
+
+/* ── 4. Tarjeta / Card ─────────────────────────────────────── */
+.card {
+  position: relative;
+  z-index: 1;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  width: 100%;
+  max-width: 460px;
+  padding: 2.5rem 2.25rem 2.75rem;
+  animation: fadeUp .5s ease both;
+}
+
+.card__header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.card__eyebrow {
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: .5rem;
+}
+
+.card__title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text);
+  margin-bottom: .4rem;
+}
+
+.card__subtitle {
+  font-size: .88rem;
+  color: var(--color-muted);
+  font-weight: 300;
+}
+
+/* ── 5. Formulario y grupos ────────────────────────────────── */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+
+.form__label {
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--color-text);
+  letter-spacing: .02em;
+}
+
+/* ── 6. Inputs ─────────────────────────────────────────────── */
+.form__input-wrapper {
+  position: relative;
+}
+
+.form__input-wrapper .form__input {
+  padding-right: 3rem;    /* espacio para el botón de ver contraseña */
+}
+
+.form__input {
+  width: 100%;
+  padding: .7rem 1rem;
+  font-family: var(--font-body);
+  font-size: .95rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.form__input::placeholder {
+  color: var(--color-muted);
+  font-weight: 300;
+}
+
+.form__input:focus {
+  border-color: var(--color-border-focus);
+  box-shadow: var(--shadow-input-focus);
+  background: #fff;
+}
+
+/* Botón mostrar/ocultar contraseña */
+.form__toggle-password {
+  position: absolute;
+  right: .75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-muted);
+  display: flex;
+  align-items: center;
+  padding: .2rem;
+  transition: color var(--transition);
+}
+
+.form__toggle-password:hover { color: var(--color-accent); }
+
+.form__toggle-password svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ── 7. Mensajes de error ──────────────────────────────────── */
+.form__error {
+  font-size: .78rem;
+  font-weight: 400;
+  color: var(--color-error);
+  min-height: 1rem;        /* evita saltos de layout */
+  display: block;
+  padding-left: .25rem;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.form__error.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── 9. Estados válido / inválido en el input ──────────────── */
+.form__input.is-invalid {
+  border-color: var(--color-error);
+  background: var(--color-error-bg);
+  box-shadow: 0 0 0 3px rgba(192,57,43,.12);
+}
+
+.form__input.is-valid {
+  border-color: var(--color-success);
+  background: var(--color-success-bg);
+  box-shadow: 0 0 0 3px rgba(39,121,107,.10);
+}
+
+/* ── 8. Botón enviar ───────────────────────────────────────── */
+.form__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  width: 100%;
+  margin-top: .5rem;
+  padding: .85rem 1.5rem;
+  font-family: var(--font-body);
+  font-size: .95rem;
+  font-weight: 500;
+  letter-spacing: .03em;
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-2) 100%);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+}
+
+.form__submit:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 20px rgba(184,134,11,.35);
+  transform: translateY(-1px);
+}
+
+.form__submit:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.form__submit-icon {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--transition);
+}
+
+.form__submit:hover .form__submit-icon {
+  transform: translateX(4px);
+}
+
+/* ── 10. Animaciones ───────────────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 500px) {
+  .card {
+    padding: 2rem 1.25rem 2.25rem;
+    border-radius: var(--radius-md);
+  }
+
+  .card__title { font-size: 1.7rem; }
+}

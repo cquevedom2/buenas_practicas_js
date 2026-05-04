@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulario de Registro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <main class="page">
+      <!-- Decoración de fondo -->
+      <div class="bg-circle bg-circle--top" aria-hidden="true"></div>
+      <div class="bg-circle bg-circle--bottom" aria-hidden="true"></div>
+
+      <section class="card" aria-labelledby="form-title">
+        <header class="card__header">
+          <p class="card__eyebrow">Bienvenido</p>
+          <h1 class="card__title" id="form-title">Crear cuenta</h1>
+          <p class="card__subtitle">Completa los campos para registrarte</p>
+        </header>
+
+        <!-- novalidate desactiva la validación nativa del navegador -->
+        <form
+          id="registro-form"
+          class="form"
+          novalidate
+          aria-label="Formulario de registro"
+        >
+          <!-- Campo: Nombre -->
+          <div class="form__group" id="group-nombre">
+            <label class="form__label" for="nombre">Nombre completo</label>
+            <input
+              class="form__input"
+              type="text"
+              id="nombre"
+              name="nombre"
+              placeholder="Ej. Ana García"
+              autocomplete="name"
+              aria-describedby="error-nombre"
+              aria-invalid="false"
+            />
+            <span class="form__error" id="error-nombre" role="alert" aria-live="polite"></span>
+          </div>
+
+          <!-- Campo: Correo -->
+          <div class="form__group" id="group-correo">
+            <label class="form__label" for="correo">Correo electrónico</label>
+            <input
+              class="form__input"
+              type="email"
+              id="correo"
+              name="correo"
+              placeholder="Ej. ana@correo.com"
+              autocomplete="email"
+              aria-describedby="error-correo"
+              aria-invalid="false"
+            />
+            <span class="form__error" id="error-correo" role="alert" aria-live="polite"></span>
+          </div>
+
+          <!-- Campo: Contraseña -->
+          <div class="form__group" id="group-contrasena">
+            <label class="form__label" for="contrasena">Contraseña</label>
+            <div class="form__input-wrapper">
+              <input
+                class="form__input"
+                type="password"
+                id="contrasena"
+                name="contrasena"
+                placeholder="Mínimo 8 caracteres"
+                autocomplete="new-password"
+                aria-describedby="error-contrasena"
+                aria-invalid="false"
+              />
+              <button
+                type="button"
+                class="form__toggle-password"
+                id="toggle-password"
+                aria-label="Mostrar u ocultar contraseña"
+              >
+                <svg id="icon-eye" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg id="icon-eye-off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+            <span class="form__error" id="error-contrasena" role="alert" aria-live="polite"></span>
+          </div>
+
+          <!-- Campo: Teléfono -->
+          <div class="form__group" id="group-telefono">
+            <label class="form__label" for="telefono">Teléfono</label>
+            <input
+              class="form__input"
+              type="tel"
+              id="telefono"
+              name="telefono"
+              placeholder="Ej. 0991234567"
+              autocomplete="tel"
+              aria-describedby="error-telefono"
+              aria-invalid="false"
+            />
+            <span class="form__error" id="error-telefono" role="alert" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="form__submit" id="btn-submit">
+            <span class="form__submit-text">Registrarse</span>
+            <svg class="form__submit-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
